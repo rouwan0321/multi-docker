@@ -1,0 +1,15 @@
+sudo: require
+services:
+  - docker
+
+before install:
+  - docker build -t yeungwingyuen/react-project/react-test -f ./client/Dockerfile.dev ./client
+
+script:
+  - docker run yeungwingyuen/react-project/react-test npm test -- --coverage
+
+after_success:
+  - docker build -t yeungwingyuen/react-project/multi-client ./client
+  - docker build -t yeungwingyuen/react-project/multi-nginx ./nginx
+  - docker build -t yeungwingyuen/react-project/multi-server ./server
+  - docker build -t yeungwingyuen/react-project/multi-worker ./worker
