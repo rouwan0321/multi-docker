@@ -3,13 +3,21 @@ services:
   - docker
 
 before install:
-  - docker build -t yeungwingyuen/react-project/react-test -f ./client/Dockerfile.dev ./client
+  - docker build -t rouwan0321/react-test -f ./client/Dockerfile.dev ./client
 
 script:
-  - docker run yeungwingyuen/react-project/react-test npm test -- --coverage
+  - docker run rouwan0321/react-test npm test -- --coverage
 
 after_success:
-  - docker build -t yeungwingyuen/react-project/multi-client ./client
-  - docker build -t yeungwingyuen/react-project/multi-nginx ./nginx
-  - docker build -t yeungwingyuen/react-project/multi-server ./server
-  - docker build -t yeungwingyuen/react-project/multi-worker ./worker
+  - docker build -t rouwan0321/multi-client ./client
+  - docker build -t rouwan0321/multi-nginx ./nginx
+  - docker build -t rouwan0321/multi-server ./server
+  - docker build -t rouwan0321/multi-worker ./worker
+
+  #Log in to the docker CLI
+  - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password.stdin
+  #Take those images and push them to docker hub
+  - docker push rouwan0321/multi-client
+  - docker push rouwan0321/multi-nginx
+  - docker push rouwan0321/multi-server
+  - docker push rouwan0321/multi-worker
