@@ -21,3 +21,16 @@ after_success:
   - docker push rouwan0321/multi-nginx
   - docker push rouwan0321/multi-server
   - docker push rouwan0321/multi-worker
+
+deploy:
+  provider: elasticbeanstalk
+  region: eu-central-1
+  app: multi-docker
+  env: Multi-docker-env
+  bucket_name: elasticbeanstalk-eu-central-1-974744252115
+  buket_path: docker-multi
+  on:
+    branch: master
+  access_key_id: $AWS_ACCESS_KEY
+  secret_access_key:
+    secure: $AWS_SECRET_KEY
